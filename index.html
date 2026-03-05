@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Interactive Banker's Algorithm Simulator — Safety Algorithm & Resource Request Algorithm with step-by-step visual execution.">
+    <title>Banker's Algorithm — Visual Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=3">
+</head>
+
+<body>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+        <span class="material-icons-round theme-icon-dark">dark_mode</span>
+        <span class="material-icons-round theme-icon-light">light_mode</span>
+    </button>
+
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo" data-page="home">
+                <span class="logo-icon material-icons-round">security</span>
+                <span class="logo-text">Banker's <span class="accent">Algorithm</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#safety" class="nav-link" data-page="safety">Safety Algorithm</a></li>
+                <li><a href="#request" class="nav-link" data-page="request">Resource Request</a></li>
+                <li><a href="#explanation" class="nav-link" data-page="explanation">Learn</a></li>
+            </ul>
+            <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle menu">
+                <span class="material-icons-round">menu</span>
+            </button>
+        </div>
+        <div id="mobileMenu" class="mobile-menu">
+            <a href="#home" class="mobile-link" data-page="home">Home</a>
+            <a href="#safety" class="mobile-link" data-page="safety">Safety Algorithm</a>
+            <a href="#request" class="mobile-link" data-page="request">Resource Request</a>
+            <a href="#explanation" class="mobile-link" data-page="explanation">Learn</a>
+        </div>
+    </nav>
+
+    <!-- ============ HOME PAGE ============ -->
+    <section id="home" class="page home-page active">
+        <div class="hero">
+            <div class="hero-bg-animation">
+                <div class="floating-shape shape-1"></div>
+                <div class="floating-shape shape-2"></div>
+                <div class="floating-shape shape-3"></div>
+                <div class="floating-shape shape-4"></div>
+                <div class="floating-shape shape-5"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="material-icons-round">verified</span>
+                    Operating Systems — Deadlock Avoidance
+                </div>
+                <h1 class="hero-title">Banker's Algorithm<br><span class="gradient-text">Visual Simulator</span></h1>
+                <p class="hero-subtitle">Explore how the Banker's Algorithm prevents deadlocks with two key algorithms:
+                    Safety Algorithm and Resource Request Algorithm. Interactive, visual, step-by-step.</p>
+                <div class="hero-actions">
+                    <a href="#safety" class="btn btn-primary btn-lg" data-page="safety">
+                        <span class="material-icons-round">verified_user</span> Safety Algorithm
+                    </a>
+                    <a href="#request" class="btn btn-outline btn-lg" data-page="request">
+                        <span class="material-icons-round">swap_horiz</span> Resource Request
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item"><span class="stat-number">2</span><span class="stat-label">Algorithms</span>
+                    </div>
+                    <div class="stat-item"><span class="stat-number">∞</span><span class="stat-label">Processes</span>
+                    </div>
+                    <div class="stat-item"><span class="stat-number">100%</span><span class="stat-label">Visual</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="algo-preview-card">
+                    <div class="preview-header">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        <span class="preview-title">bankers_algorithm.js</span>
+                    </div>
+                    <div class="preview-code">
+                        <pre><code><span class="code-keyword">function</span> <span class="code-func">isSafeState</span>(alloc, max, avail) {
+  <span class="code-keyword">let</span> work = [...avail];
+  <span class="code-keyword">let</span> finish = <span class="code-keyword">new</span> Array(n).fill(<span class="code-bool">false</span>);
+  <span class="code-keyword">let</span> safeSeq = [];
+
+  <span class="code-keyword">while</span> (safeSeq.length &lt; n) {
+    <span class="code-keyword">let</span> found = <span class="code-bool">false</span>;
+    <span class="code-keyword">for</span> (<span class="code-keyword">let</span> i = <span class="code-num">0</span>; i &lt; n; i++) {
+      <span class="code-keyword">if</span> (!finish[i] &amp;&amp; need[i] &lt;= work) {
+        work = work + alloc[i];
+        finish[i] = <span class="code-bool">true</span>;
+        safeSeq.push(<span class="code-string">`P${i}`</span>);
+        found = <span class="code-bool">true</span>;
+      }
+    }
+    <span class="code-keyword">if</span> (!found) <span class="code-keyword">return</span> <span class="code-bool">null</span>;
+  }
+  <span class="code-keyword">return</span> safeSeq;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="features-section">
+            <h2 class="section-title">Two Algorithms, One Simulator</h2>
+            <div class="algo-cards-row">
+                <div class="algo-intro-card glass-card" onclick="navigateTo('safety')">
+                    <div class="algo-intro-icon safe-icon"><span class="material-icons-round">verified_user</span></div>
+                    <h3>Safety Algorithm</h3>
+                    <p>Determines if the current system state is safe by finding a safe sequence of process execution.
+                    </p>
+                    <span class="algo-card-link">Open Simulator →</span>
+                </div>
+                <div class="algo-intro-card glass-card" onclick="navigateTo('request')">
+                    <div class="algo-intro-icon req-icon"><span class="material-icons-round">swap_horiz</span></div>
+                    <h3>Resource Request Algorithm</h3>
+                    <p>Processes a resource request from a specific process and determines if it can be safely granted.
+                    </p>
+                    <span class="algo-card-link">Open Simulator →</span>
+                </div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><span class="material-icons-round">input</span></div>
+                    <h3>Dynamic Input</h3>
+                    <p>Auto-adjusting matrices with built-in validation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><span class="material-icons-round">table_chart</span></div>
+                    <h3>Table Format</h3>
+                    <p>Step-by-step output in detailed table format.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><span class="material-icons-round">visibility</span></div>
+                    <h3>Visual Feedback</h3>
+                    <p>Color-coded states and animated transitions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><span class="material-icons-round">devices</span></div>
+                    <h3>Responsive</h3>
+                    <p>Works on desktop, tablet, and mobile.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><span class="material-icons-round">dataset</span></div>
+                    <h3>Preloaded Data</h3>
+                    <p>Example datasets and random data generator.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><span class="material-icons-round">download</span></div>
+                    <h3>Export PDF</h3>
+                    <p>Download results as a professional PDF report.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SAFETY ALGORITHM PAGE ============ -->
+    <section id="safety" class="page safety-page">
+        <div class="sim-container">
+            <div class="page-title-bar">
+                <div class="page-title-icon safe-icon"><span class="material-icons-round">verified_user</span></div>
+                <div>
+                    <h1>Safety Algorithm</h1>
+                    <p>Check if the current system state is in a safe state</p>
+                </div>
+            </div>
+            <div id="safetyConfig" class="config-panel glass-card"></div>
+            <button id="runSafetyBtn" class="btn btn-primary btn-block btn-run">
+                <span class="material-icons-round">play_arrow</span> Run Safety Algorithm
+            </button>
+            <div id="safetyResults" class="results-panel" style="display:none"></div>
+        </div>
+    </section>
+
+    <!-- ============ RESOURCE REQUEST PAGE ============ -->
+    <section id="request" class="page request-page">
+        <div class="sim-container">
+            <div class="page-title-bar">
+                <div class="page-title-icon req-icon"><span class="material-icons-round">swap_horiz</span></div>
+                <div>
+                    <h1>Resource Request Algorithm</h1>
+                    <p>Process a resource request and check if it can be safely granted</p>
+                </div>
+            </div>
+            <div id="requestConfig" class="config-panel glass-card"></div>
+            <div id="requestExtraConfig" class="config-panel glass-card request-extra-config">
+                <div class="panel-header">
+                    <h2><span class="material-icons-round">send</span> Resource Request</h2>
+                </div>
+                <div class="request-input-row">
+                    <div class="config-field">
+                        <label><span class="material-icons-round">person</span> Requesting Process</label>
+                        <select id="requestProcess" class="select-input"></select>
+                    </div>
+                </div>
+                <div class="matrix-section">
+                    <h3 class="matrix-title"><span class="material-icons-round">arrow_forward</span> Request Vector
+                        <span class="tooltip-trigger"
+                            data-tooltip="Resources being requested by the selected process."><span
+                                class="material-icons-round">info</span></span>
+                    </h3>
+                    <div id="requestVectorContainer" class="available-container"></div>
+                </div>
+            </div>
+            <button id="runRequestBtn" class="btn btn-primary btn-block btn-run">
+                <span class="material-icons-round">play_arrow</span> Process Resource Request
+            </button>
+            <div id="requestResults" class="results-panel" style="display:none"></div>
+        </div>
+    </section>
+
+    <!-- ============ EXPLANATION PAGE ============ -->
+    <section id="explanation" class="page explanation-page">
+        <div class="explain-container">
+            <div class="explain-hero">
+                <h1 class="section-title">Understanding the <span class="gradient-text">Banker's Algorithm</span></h1>
+                <p class="explain-intro">A comprehensive guide to deadlock avoidance in operating systems.</p>
+            </div>
+            <div class="explain-card glass-card">
+                <div class="explain-card-header"><span class="explain-num">01</span>
+                    <h2>What is the Banker's Algorithm?</h2>
+                </div>
+                <p>The <strong>Banker's Algorithm</strong> is a resource allocation and deadlock avoidance algorithm
+                    developed by <strong>Edsger Dijkstra</strong>. It simulates the behavior of a banker who never
+                    allocates resources in a way that it can't satisfy all customers (processes).</p>
+                <p>It consists of two sub-algorithms: the <strong>Safety Algorithm</strong> to determine if a state is
+                    safe, and the <strong>Resource Request Algorithm</strong> to decide whether a request can be
+                    granted.</p>
+            </div>
+            <div class="explain-card glass-card">
+                <div class="explain-card-header"><span class="explain-num">02</span>
+                    <h2>Key Terminology</h2>
+                </div>
+                <div class="terms-grid">
+                    <div class="term-item">
+                        <h4>Allocation Matrix</h4>
+                        <p>Resources currently allocated to each process.</p>
+                    </div>
+                    <div class="term-item">
+                        <h4>Maximum Matrix</h4>
+                        <p>Maximum demand of each process for each resource.</p>
+                    </div>
+                    <div class="term-item">
+                        <h4>Available Vector</h4>
+                        <p>Number of available instances of each resource type.</p>
+                    </div>
+                    <div class="term-item">
+                        <h4>Need Matrix</h4>
+                        <p>Remaining resources each process may need.</p>
+                    </div>
+                    <div class="term-item">
+                        <h4>Safe State</h4>
+                        <p>A state where a safe sequence exists for all processes.</p>
+                    </div>
+                    <div class="term-item">
+                        <h4>Unsafe State</h4>
+                        <p>A state that may lead to deadlock.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="explain-card glass-card">
+                <div class="explain-card-header"><span class="explain-num">03</span>
+                    <h2>The Formula</h2>
+                </div>
+                <div class="formula-box">
+                    <div class="formula"><span class="formula-part">Need<sub>i,j</sub></span><span
+                            class="formula-eq">=</span><span class="formula-part">Max<sub>i,j</sub></span><span
+                            class="formula-minus">−</span><span class="formula-part">Allocation<sub>i,j</sub></span>
+                    </div>
+                    <p class="formula-desc">For each process <em>i</em> and resource type <em>j</em>, the need is the
+                        difference between maximum demand and current allocation.</p>
+                </div>
+            </div>
+            <div class="explain-card glass-card">
+                <div class="explain-card-header"><span class="explain-num">04</span>
+                    <h2>Safety Algorithm Steps</h2>
+                </div>
+                <div class="algo-steps">
+                    <div class="algo-step">
+                        <div class="step-marker">1</div>
+                        <div class="step-content">
+                            <h4>Initialize</h4>
+                            <p>Set <code>Work = Available</code> and <code>Finish[i] = false</code> for all processes.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="algo-step">
+                        <div class="step-marker">2</div>
+                        <div class="step-content">
+                            <h4>Find Eligible Process</h4>
+                            <p>Find process <em>i</em> such that <code>Finish[i] == false</code> and
+                                <code>Need[i] ≤ Work</code>.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="algo-step">
+                        <div class="step-marker">3</div>
+                        <div class="step-content">
+                            <h4>Simulate Execution</h4>
+                            <p><code>Work = Work + Allocation[i]</code>, <code>Finish[i] = true</code>. Add to safe
+                                sequence.</p>
+                        </div>
+                    </div>
+                    <div class="algo-step">
+                        <div class="step-marker">4</div>
+                        <div class="step-content">
+                            <h4>Repeat or Conclude</h4>
+                            <p>Repeat Step 2. If all Finish[i] == true → <strong>Safe</strong>. Otherwise →
+                                <strong>Unsafe</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="explain-card glass-card">
+                <div class="explain-card-header"><span class="explain-num">05</span>
+                    <h2>Resource Request Algorithm Steps</h2>
+                </div>
+                <div class="algo-steps">
+                    <div class="algo-step">
+                        <div class="step-marker">1</div>
+                        <div class="step-content">
+                            <h4>Validate Request ≤ Need</h4>
+                            <p>If <code>Request[i] > Need[i]</code>, raise error — process exceeded maximum claim.</p>
+                        </div>
+                    </div>
+                    <div class="algo-step">
+                        <div class="step-marker">2</div>
+                        <div class="step-content">
+                            <h4>Check Request ≤ Available</h4>
+                            <p>If <code>Request[i] > Available</code>, process must wait — resources not available.</p>
+                        </div>
+                    </div>
+                    <div class="algo-step">
+                        <div class="step-marker">3</div>
+                        <div class="step-content">
+                            <h4>Pretend to Allocate</h4>
+                            <p><code>Available -= Request</code>, <code>Allocation[i] += Request</code>,
+                                <code>Need[i] -= Request</code>.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="algo-step">
+                        <div class="step-marker">4</div>
+                        <div class="step-content">
+                            <h4>Run Safety Algorithm</h4>
+                            <p>Check if new state is safe. If <strong>safe → grant</strong>. If <strong>unsafe → deny
+                                    &amp; rollback</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="explain-card glass-card">
+                <div class="explain-card-header"><span class="explain-num">06</span>
+                    <h2>Example Walkthrough</h2>
+                </div>
+                <p>System with <strong>5 processes</strong> (P0–P4) and <strong>3 resource types</strong> (A, B, C):</p>
+                <div class="example-tables">
+                    <div class="example-table-group">
+                        <h4>Allocation</h4>
+                        <table class="example-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>A</th>
+                                    <th>B</th>
+                                    <th>C</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>P0</td>
+                                    <td>0</td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>P1</td>
+                                    <td>2</td>
+                                    <td>0</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>P2</td>
+                                    <td>3</td>
+                                    <td>0</td>
+                                    <td>2</td>
+                                </tr>
+                                <tr>
+                                    <td>P3</td>
+                                    <td>2</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>P4</td>
+                                    <td>0</td>
+                                    <td>0</td>
+                                    <td>2</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="example-table-group">
+                        <h4>Maximum</h4>
+                        <table class="example-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>A</th>
+                                    <th>B</th>
+                                    <th>C</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>P0</td>
+                                    <td>7</td>
+                                    <td>5</td>
+                                    <td>3</td>
+                                </tr>
+                                <tr>
+                                    <td>P1</td>
+                                    <td>3</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                </tr>
+                                <tr>
+                                    <td>P2</td>
+                                    <td>9</td>
+                                    <td>0</td>
+                                    <td>2</td>
+                                </tr>
+                                <tr>
+                                    <td>P3</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                </tr>
+                                <tr>
+                                    <td>P4</td>
+                                    <td>4</td>
+                                    <td>3</td>
+                                    <td>3</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="example-table-group">
+                        <h4>Available</h4>
+                        <table class="example-table">
+                            <thead>
+                                <tr>
+                                    <th>A</th>
+                                    <th>B</th>
+                                    <th>C</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>3</td>
+                                    <td>3</td>
+                                    <td>2</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="example-result">
+                    <div class="result-badge safe"><span class="material-icons-round">check_circle</span>Safe State
+                    </div>
+                    <div class="result-sequence">Safe Sequence: <strong>P1 → P3 → P0 → P2 → P4</strong></div>
+                </div>
+                <div class="try-it-cta">
+                    <p>Want to see this example in action?</p>
+                    <div class="hero-actions" style="justify-content:center">
+                        <a href="#safety" class="btn btn-primary" data-page="safety" id="tryExampleSafety"><span
+                                class="material-icons-round">verified_user</span> Try Safety Algorithm</a>
+                        <a href="#request" class="btn btn-outline" data-page="request" id="tryExampleRequest"><span
+                                class="material-icons-round">swap_horiz</span> Try Resource Request</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="tooltip" class="tooltip-popup"></div>
+    <script src="app.js?v=3"></script>
+</body>
+
+</html>
